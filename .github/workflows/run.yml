@@ -1,0 +1,19 @@
+name: 今日の運勢を実行
+
+on:
+  workflow_dispatch: # これで手動実行ボタンが有効になります
+
+jobs:
+  run-fortune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: コードを取得
+        uses: actions/checkout@v4
+
+      - name: Pythonをセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: プログラムを実行
+        run: python main.py
